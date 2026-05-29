@@ -1,0 +1,30 @@
+{
+  "overview": "A Quality Management System (QMS) Portal for tracking deviations, investigations, CAPA actions, and audits. Features role-based access control, SLA tracking per deviation, e-signature approval flows, escalation rules, and an admin approval workflow for new users.",
+  "features": [
+    "User registration with admin approval and immediate role assignment",
+    "SLA tracking with per-deviation deadlines and visual status badges",
+    "E-signature approval flow for CAPA and deviation closures (admin-reversible)",
+    "Auto-escalation rules for unresolved deviations",
+    "Role-based access: Admin, Minor, Major, Critical",
+    "Deviations tab with search, filter, SLA status",
+    "CAPA tab with e-signature sign-off and revocation",
+    "Admin tab: user management, pending approvals, role assignment, bulk actions",
+    "In-app notifications for SLA, escalation, new users, signature events",
+    "Reports with PDF/CSV/Excel export and monthly analytics charts",
+    "Audit log for all user and system actions"
+  ],
+  "category": "productivity",
+  "tags": [
+    "qms",
+    "quality-management",
+    "compliance",
+    "deviations",
+    "capa",
+    "audit",
+    "sla",
+    "e-signature",
+    "role-based-access",
+    "approval-workflow"
+  ],
+  "last_updated": "2026-05-02T16:24:04.394Z"
+}

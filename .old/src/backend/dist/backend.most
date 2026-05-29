@@ -1,0 +1,277 @@
+// Version: 3.0.0
+type AuditAction__595905663 =
+  {#commentAdded; #created; #deleted; #statusChanged; #updated};
+type AuditEntry__60967837 =
+  {
+    action : AuditAction__595905663;
+    changes : [AuditFieldChange__588698692];
+    id : RecordId__634517021;
+    performedBy : UserId__158757552;
+    recordId : RecordId__634517021;
+    recordType : AuditRecordType__271443415;
+    timestamp : Timestamp__301639476
+  };
+type AuditFieldChange__588698692 =
+  {after : Text; before : Text; field : Text};
+type AuditRecordType__271443415 = {#capa; #deviation; #investigation};
+type CapaESignature__740066523 = ESignature__16372149;
+type CapaStatus__192825813 = {#completed; #inProgress; #open};
+type Capa__170226209 =
+  {
+    actionPlan : Text;
+    attachment : ?ExternalBlob__246066408;
+    attachmentFilename : ?Text;
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    deadline : Timestamp__301639476;
+    deviationId : RecordId__634517021;
+    eSignature : ?ESignature__16372149;
+    id : RecordId__634517021;
+    responsiblePerson : UserId__158757552;
+    status : CapaStatus__192825813
+  };
+type Comment__649359795 =
+  {
+    createdAt : Timestamp__301639476;
+    createdBy : Principal;
+    id : Nat;
+    text : Text
+  };
+type CoreMap__580077496<K, V> =
+  {var root : MapNode__557379827<K, V>; var size : Nat};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DeviationSeverity__546845776 = {#immediate; #low; #medium};
+type DeviationStatus__10650991 = {#closed; #draft; #inProgress; #submitted};
+type Deviation__912159860 =
+  {
+    attachment : ?ExternalBlob__246066408;
+    attachmentFilename : ?Text;
+    comments : [Comment__649359795];
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    date : Timestamp__301639476;
+    department : Text;
+    description : Text;
+    eSignature : ?CapaESignature__740066523;
+    id : RecordId__634517021;
+    severity : DeviationSeverity__546845776;
+    slaDeadline : ?Int;
+    slaStatus : ?Text;
+    status : DeviationStatus__10650991;
+    title : Text
+  };
+type ESignature__16372149 =
+  {
+    note : ?Text;
+    revokeReason : ?Text;
+    revokedAt : ?Timestamp__301639476;
+    revokedBy : ?Principal;
+    signedAt : Timestamp__301639476;
+    signerPrincipal : Principal
+  };
+type EscalationRule__150870672 =
+  {
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    enabled : Bool;
+    fromSeverity : DeviationSeverity__546845776;
+    id : RecordId__634517021;
+    thresholdDays : Nat
+  };
+type ExternalBlob__246066408 = Blob;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Investigation__224478918 =
+  {
+    assignedTo : UserId__158757552;
+    attachment : ?ExternalBlob__246066408;
+    attachmentFilename : ?Text;
+    comments : [Comment__649359795];
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    deviationId : RecordId__634517021;
+    id : RecordId__634517021;
+    rootCause : Text
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MapData__164499685<K, V> = {var count : Nat; kvs : [var ?(K, V)]};
+type MapInternal__457411622<K, V> =
+  {
+    children : [var ?MapNode__557379827<K, V>];
+    data : MapData__164499685<K, V>
+  };
+type MapLeaf__197441129<K, V> = {data : MapData__164499685<K, V>};
+type MapNode__557379827<K, V> =
+  {
+    #internal : MapInternal__457411622<K, V>;
+    #leaf : MapLeaf__197441129<K, V>
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NotificationEventType__267347867 =
+  {
+    #capaCreated;
+    #capaDeadlineApproaching;
+    #capaOverdue;
+    #capaStatusChanged;
+    #deviationCreated;
+    #deviationStatusChanged;
+    #eSignatureRevoked :
+      {
+        recordId : RecordId__634517021;
+        recordType : Text;
+        revokedBy : Principal
+      };
+    #escalationTriggered :
+      {deviationId : RecordId__634517021; escalatedTo : Text};
+    #investigationAssigned;
+    #investigationCommentAdded;
+    #newUserPendingApproval :
+      {requestedAt : Timestamp__301639476; userId : UserId__158757552};
+    #slaApproaching : {deadline : Int; deviationId : RecordId__634517021};
+    #slaBreached : {deadline : Int; deviationId : RecordId__634517021}
+  };
+type NotificationId__261776522 = Nat;
+type Notification__264708741 =
+  {
+    eventType : NotificationEventType__267347867;
+    id : NotificationId__261776522;
+    isRead : Bool;
+    message : Text;
+    recipientId : UserId__158757552;
+    recordId : RecordId__634517021;
+    timestamp : Timestamp__301639476
+  };
+type OldList__955980737<T> =
+  {var blockIndex : Nat; var blocks : [var [var ?T]]; var elementIndex : Nat};
+type QmsRole__548985732 = {#critical; #major; #minor};
+type RecordId__634517021 = Nat;
+type RoleChangeRecord__519661795 =
+  {
+    changedAt : Timestamp__817121181;
+    changedBy : UserId__2049225;
+    newRole : QmsRole__548985732;
+    oldRole : ?QmsRole__548985732;
+    userId : UserId__2049225
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__817121181 = Int;
+type UserApprovalRecord__110011826 =
+  {
+    approvedAt : ?Timestamp__817121181;
+    approvedBy : ?UserId__2049225;
+    assignedRole : ?QmsRole__548985732;
+    requestedAt : Timestamp__817121181;
+    status : UserApprovalStatus__247362262;
+    userId : UserId__2049225
+  };
+type UserApprovalStatus__247362262 = {#approved; #pending; #rejected};
+type UserId__158757552 = Principal;
+type UserId__2049225 = Principal;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor ({
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  in adminPrincipal : {var value : ?UserId__2049225};
+  in approvalState :
+    {records : OldList__955980737<UserApprovalRecord__110011826>};
+  stable auditLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditEntry__60967837]];
+      var elementIndex : Nat__490723111
+    };
+  stable capas :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Capa__170226209]];
+      var elementIndex : Nat__490723111
+    };
+  stable deviations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Deviation__912159860]];
+      var elementIndex : Nat__490723111
+    };
+  stable escalationRules :
+    {
+      var root :
+        Node__46230540<RecordId__634517021, EscalationRule__150870672>;
+      var size : Nat__490723111
+    };
+  stable investigations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Investigation__224478918]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextEscalationRuleId : {var value : Nat};
+  stable nextNotificationId : {var value : Nat};
+  stable notifications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notification__264708741]];
+      var elementIndex : Nat__490723111
+    };
+  in qmsRoles :
+    {
+      roleHistory : OldList__955980737<RoleChangeRecord__519661795>;
+      roles : CoreMap__580077496<UserId__2049225, QmsRole__548985732>
+    };
+  stable threeDaysNs : Int
+}, {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable auditLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditEntry__60967837]];
+      var elementIndex : Nat__490723111
+    };
+  stable capas :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Capa__170226209]];
+      var elementIndex : Nat__490723111
+    };
+  stable deviations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Deviation__912159860]];
+      var elementIndex : Nat__490723111
+    };
+  stable escalationRules :
+    {
+      var root :
+        Node__46230540<RecordId__634517021, EscalationRule__150870672>;
+      var size : Nat__490723111
+    };
+  stable investigations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Investigation__224478918]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextEscalationRuleId : {var value : Nat};
+  stable nextNotificationId : {var value : Nat};
+  stable notifications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notification__264708741]];
+      var elementIndex : Nat__490723111
+    };
+  stable threeDaysNs : Int
+}) ;

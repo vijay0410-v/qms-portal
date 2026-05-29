@@ -1,0 +1,339 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type UpdateDeviationStatusArgs = 
+ record {
+   id: RecordId;
+   status: DeviationStatus;
+ };
+type UpdateCapaStatusArgs = 
+ record {
+   id: RecordId;
+   status: CapaStatus;
+ };
+type Timestamp = int;
+type ReportSummary = 
+ record {
+   capasClosed: nat;
+   capasPending: nat;
+   deviationsClosed: nat;
+   deviationsImmediate: nat;
+   deviationsLow: nat;
+   deviationsMedium: nat;
+   investigationsOpen: nat;
+ };
+type RecordId = nat;
+type NotificationId = nat;
+type NotificationEventType = 
+ variant {
+   capaCreated;
+   capaDeadlineApproaching;
+   capaOverdue;
+   capaStatusChanged;
+   deviationCreated;
+   deviationStatusChanged;
+   eSignatureRevoked:
+    record {
+      recordId: RecordId;
+      recordType: text;
+      revokedBy: principal;
+    };
+   escalationTriggered: record {
+                          deviationId: RecordId;
+                          escalatedTo: text;
+                        };
+   investigationAssigned;
+   investigationCommentAdded;
+   newUserPendingApproval: record {
+                             requestedAt: Timestamp;
+                             userId: UserId;
+                           };
+   slaApproaching: record {
+                     deadline: int;
+                     deviationId: RecordId;
+                   };
+   slaBreached: record {
+                  deadline: int;
+                  deviationId: RecordId;
+                };
+ };
+type Notification = 
+ record {
+   eventType: NotificationEventType;
+   id: NotificationId;
+   isRead: bool;
+   message: text;
+   recipientId: UserId;
+   recordId: RecordId;
+   timestamp: Timestamp;
+ };
+type Investigation = 
+ record {
+   assignedTo: UserId;
+   attachment: opt ExternalBlob;
+   attachmentFilename: opt text;
+   comments: vec Comment;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   deviationId: RecordId;
+   id: RecordId;
+   rootCause: text;
+ };
+type ExternalBlob = blob;
+type EscalationRule = 
+ record {
+   createdAt: Timestamp;
+   createdBy: UserId;
+   enabled: bool;
+   fromSeverity: DeviationSeverity;
+   id: RecordId;
+   thresholdDays: nat;
+ };
+type ESignature = 
+ record {
+   note: opt text;
+   revokeReason: opt text;
+   revokedAt: opt Timestamp;
+   revokedBy: opt principal;
+   signedAt: Timestamp;
+   signerPrincipal: principal;
+ };
+type DeviationTrendMonth = 
+ record {
+   immediate: nat;
+   low: nat;
+   medium: nat;
+   month: text;
+ };
+type DeviationStatus = 
+ variant {
+   closed;
+   draft;
+   inProgress;
+   submitted;
+ };
+type DeviationSeverity = 
+ variant {
+   immediate;
+   low;
+   medium;
+ };
+type DeviationReportRow = 
+ record {
+   createdAt: int;
+   createdBy: text;
+   department: text;
+   id: nat;
+   severity: text;
+   status: text;
+ };
+type Deviation = 
+ record {
+   attachment: opt ExternalBlob;
+   attachmentFilename: opt text;
+   comments: vec Comment;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   date: Timestamp;
+   department: text;
+   description: text;
+   eSignature: opt CapaESignature;
+   id: RecordId;
+   severity: DeviationSeverity;
+   slaDeadline: opt int;
+   slaStatus: opt text;
+   status: DeviationStatus;
+   title: text;
+ };
+type DepartmentTrendMonth = 
+ record {
+   count: nat;
+   department: text;
+   month: text;
+ };
+type CreateInvestigationArgs = 
+ record {
+   assignedTo: UserId;
+   attachment: opt ExternalBlob;
+   attachmentFilename: opt text;
+   deviationId: RecordId;
+   rootCause: text;
+ };
+type CreateEscalationRuleArgs = 
+ record {
+   fromSeverity: DeviationSeverity;
+   thresholdDays: nat;
+ };
+type CreateDeviationArgs = 
+ record {
+   attachment: opt ExternalBlob;
+   attachmentFilename: opt text;
+   date: Timestamp;
+   department: text;
+   description: text;
+   severity: DeviationSeverity;
+   title: text;
+ };
+type CreateCapaArgs = 
+ record {
+   actionPlan: text;
+   attachment: opt ExternalBlob;
+   attachmentFilename: opt text;
+   deadline: Timestamp;
+   deviationId: RecordId;
+   responsiblePerson: UserId;
+   status: CapaStatus;
+ };
+type Comment = 
+ record {
+   createdAt: Timestamp;
+   createdBy: principal;
+   id: nat;
+   "text": text;
+ };
+type CapaStatus = 
+ variant {
+   completed;
+   inProgress;
+   open;
+ };
+type CapaESignature = 
+ record {
+   note: opt text;
+   revokeReason: opt text;
+   revokedAt: opt Timestamp;
+   revokedBy: opt principal;
+   signedAt: Timestamp;
+   signerPrincipal: principal;
+ };
+type Capa = 
+ record {
+   actionPlan: text;
+   attachment: opt ExternalBlob;
+   attachmentFilename: opt text;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   deadline: Timestamp;
+   deviationId: RecordId;
+   eSignature: opt ESignature;
+   id: RecordId;
+   responsiblePerson: UserId;
+   status: CapaStatus;
+ };
+type AuditRecordType = 
+ variant {
+   capa;
+   deviation;
+   investigation;
+ };
+type AuditFieldChange = 
+ record {
+   after: text;
+   before: text;
+   field: text;
+ };
+type AuditEntry = 
+ record {
+   action: AuditAction;
+   changes: vec AuditFieldChange;
+   id: RecordId;
+   performedBy: UserId;
+   recordId: RecordId;
+   recordType: AuditRecordType;
+   timestamp: Timestamp;
+ };
+type AuditAction = 
+ variant {
+   commentAdded;
+   created;
+   deleted;
+   statusChanged;
+   updated;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addCommentToDeviation: (deviationId: RecordId, "text": text) -> (bool);
+  addCommentToInvestigation: (investigationId: RecordId, "text": text) ->
+   (bool);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  checkCapaDeadlines: () -> (nat);
+  checkSlaDeadlines: () -> (nat);
+  createCapa: (args: CreateCapaArgs) -> (Capa);
+  createDeviation: (args: CreateDeviationArgs) -> (Deviation);
+  createEscalationRule: (args: CreateEscalationRuleArgs) -> (EscalationRule);
+  createInvestigation: (args: CreateInvestigationArgs) -> (Investigation);
+  deleteEscalationRule: (id: nat) -> (bool);
+  getCallerUserRole: () -> (UserRole) query;
+  getCapa: (id: RecordId) -> (opt Capa) query;
+  getDepartmentTrendsByMonth: () -> (vec DepartmentTrendMonth) query;
+  getDeviation: (id: RecordId) -> (opt Deviation) query;
+  getDeviationTrendsByMonth: () -> (vec DeviationTrendMonth) query;
+  getFullDeviationReport: () -> (vec DeviationReportRow) query;
+  getInvestigation: (id: RecordId) -> (opt Investigation) query;
+  getMyNotifications: () -> (vec Notification) query;
+  getReportSummary: () -> (ReportSummary) query;
+  getUnreadCount: () -> (nat) query;
+  isCallerAdmin: () -> (bool) query;
+  listAuditLog: () -> (vec AuditEntry) query;
+  listAuditLogByRecord: (recordType: AuditRecordType, recordId: RecordId) ->
+   (vec AuditEntry) query;
+  listCapas: () -> (vec Capa) query;
+  listCapasByDeviation: (deviationId: RecordId) -> (vec Capa) query;
+  listDeviations: () -> (vec Deviation) query;
+  listEscalationRules: () -> (vec EscalationRule) query;
+  listInvestigations: () -> (vec Investigation) query;
+  listInvestigationsByDeviation: (deviationId: RecordId) ->
+   (vec Investigation) query;
+  markAllRead: () -> ();
+  revokeCapaESignature: (id: RecordId, reason: opt text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  revokeDeviationESignature: (id: RecordId, reason: opt text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  runEscalationCheck: () -> (nat);
+  setSlaDeadline: (id: RecordId, deadline: int) -> (variant {
+                                                      err: text;
+                                                      ok;
+                                                    });
+  signCapa: (id: RecordId, note: opt text) -> (variant {
+                                                 err: text;
+                                                 ok;
+                                               });
+  signDeviation: (id: RecordId, note: opt text) -> (variant {
+                                                      err: text;
+                                                      ok;
+                                                    });
+  updateCapaStatus: (args: UpdateCapaStatusArgs) -> (bool);
+  updateDeviationStatus: (args: UpdateDeviationStatusArgs) -> (bool);
+}
